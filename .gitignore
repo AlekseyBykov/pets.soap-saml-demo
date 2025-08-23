@@ -1,0 +1,19 @@
+# Maven / build
+target/
+*.log
+*.iml
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local env / secrets
+**/application-local.yml
+**/application-*.local.yml
+*/src/main/resources/saml/sp.key

@@ -1,0 +1,43 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "users": [
+    {
+      "username": "demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "User",
+      "email": "demo@example.com",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "finance-service",
+      "name": "finance-service (SAML SP)",
+      "enabled": true,
+      "protocol": "saml",
+      "attributes": {
+        "saml.assertion.signature": "false",
+        "saml.server.signature": "false",
+        "saml.force.post.binding": "true",
+        "saml.signature.algorithm": "RSA_SHA256",
+        "saml.authnstatement": "true",
+        "saml_name_id_format": "email"
+      },
+      "redirectUris": [
+        "http://localhost:8081/login/saml2/sso/*",
+        "http://localhost:8081/*"
+      ],
+      "adminUrl": "http://localhost:8081/",
+      "baseUrl": "http://localhost:8081/"
+    }
+  ]
+}

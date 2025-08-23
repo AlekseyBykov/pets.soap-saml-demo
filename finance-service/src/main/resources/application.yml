@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  security:
+    saml2:
+      relyingparty:
+        registration:
+          keycloak:
+            entity-id: "finance-service"
+            assertion-consumer-service:
+              location: "http://localhost:8081/login/saml2/sso/keycloak"
+            assertingparty:
+              entity-id: "http://localhost:8080/realms/demo"
+              metadata-uri: "http://localhost:8080/realms/demo/protocol/saml/descriptor"
+            signing:
+              credentials:
+                - private-key-location: "classpath:saml/sp.key"
+                  certificate-location: "classpath:saml/sp.crt"
+
+logging:
+  level:
+    org.springframework.security.saml2: DEBUG
